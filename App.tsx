@@ -163,9 +163,10 @@ export default function App() {
         liveTrackingAbortController.current = abortController;
         const tracked = await trackFace(image, abortController.signal);
         if (active && operationRef.current === 'idle') updateTracking(tracked);
-      } catch {
+      } catch (error) {
         if (active && operationRef.current === 'idle') {
-          setTrackingMessage('Live face tracking unavailable. Check the backend connection.');
+          const reason = error instanceof Error ? error.message : 'Unknown network error.';
+          setTrackingMessage(`Live face tracking unavailable: ${reason}`);
           setFaceBox(null);
         }
       } finally {
