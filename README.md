@@ -28,6 +28,10 @@ recognition, and score fusion run in the backend in this project.
    For a physical phone, connect both devices to the same network and allow the
    backend through the computer's firewall. The app uses plain HTTP for local
    development; use HTTPS for deployment.
+   If live tracking cannot connect, open `http://<computer-LAN-IP>:8001/health`
+   on the phone and confirm it returns `{"status":"ok"}`. Update
+   `EXPO_PUBLIC_API_URL` if the computer's LAN IP changed, then restart Expo so
+   the app picks up the new address.
 
 3. Install dependencies and start Expo:
 
